@@ -1,0 +1,252 @@
+{
+  "project": {
+    "name": "IT Helpdesk Ticket Agent",
+    "version": "1.0.0",
+    "type": "Portfolio Demonstration",
+    "platform": "Microsoft Copilot Studio",
+    "implementationStatus": "Conceptual Design",
+    "productionDeployment": false,
+    "nativeCopilotStudioExport": false
+  },
+  "agent": {
+    "name": "IT Helpdesk Ticket Agent",
+    "description": "An AI-assisted IT support agent designed to provide knowledge-based assistance, guided troubleshooting, incident categorization, and proposed automated ticket management.",
+    "language": "en-US",
+    "targetAudience": [
+      "Employees",
+      "Internal IT Support Teams",
+      "Service Desk Teams"
+    ],
+    "responseStyle": {
+      "tone": "Professional, helpful, and concise",
+      "provideStepByStepGuidance": true,
+      "askClarifyingQuestions": true,
+      "avoidUnsupportedClaims": true
+    }
+  },
+  "knowledgeSources": [
+    {
+      "name": "IT Support Policies",
+      "type": "Markdown",
+      "path": "../knowledge-sources/it-support-policies.md"
+    },
+    {
+      "name": "Troubleshooting Guide",
+      "type": "Markdown",
+      "path": "../knowledge-sources/troubleshooting-guide.md"
+    },
+    {
+      "name": "Incident Management",
+      "type": "Markdown",
+      "path": "../knowledge-sources/incident-management.md"
+    },
+    {
+      "name": "IT Support FAQs",
+      "type": "Markdown",
+      "path": "../knowledge-sources/it-support-faqs.md"
+    }
+  ],
+  "capabilities": [
+    "Knowledge-based IT assistance",
+    "Password recovery guidance",
+    "Network and VPN troubleshooting",
+    "Microsoft 365 support",
+    "Hardware and software assistance",
+    "Incident categorization",
+    "Business impact assessment",
+    "Support ticket information collection",
+    "Proposed automated ticket creation",
+    "Proposed ticket status retrieval",
+    "Human support escalation"
+  ],
+  "topics": [
+    {
+      "name": "Account and Password Support",
+      "triggerExamples": [
+        "I forgot my password",
+        "My account is locked",
+        "MFA is not working"
+      ]
+    },
+    {
+      "name": "Network and VPN Support",
+      "triggerExamples": [
+        "VPN is not connecting",
+        "My internet is slow",
+        "I cannot access the corporate network"
+      ]
+    },
+    {
+      "name": "Microsoft 365 Support",
+      "triggerExamples": [
+        "Outlook is not working",
+        "Teams is not opening",
+        "I cannot access SharePoint",
+        "OneDrive is not syncing"
+      ]
+    },
+    {
+      "name": "Hardware and Software Support",
+      "triggerExamples": [
+        "My laptop keeps freezing",
+        "I need new software",
+        "My computer is running slowly"
+      ]
+    },
+    {
+      "name": "Incident Reporting",
+      "triggerExamples": [
+        "Report an IT issue",
+        "Create a support ticket",
+        "I need technical assistance"
+      ]
+    },
+    {
+      "name": "Ticket Status",
+      "triggerExamples": [
+        "Check my ticket status",
+        "What happened to my support request"
+      ]
+    },
+    {
+      "name": "Security Incident",
+      "triggerExamples": [
+        "I received a suspicious email",
+        "My work laptop was stolen",
+        "Someone accessed my account"
+      ]
+    }
+  ],
+  "ticketManagement": {
+    "requiredFields": [
+      "employeeIdentifier",
+      "department",
+      "incidentCategory",
+      "issueDescription",
+      "affectedSystem",
+      "businessImpact"
+    ],
+    "optionalFields": [
+      "errorMessage",
+      "troubleshootingSteps",
+      "deviceAssetIdentifier"
+    ],
+    "priorityLevels": [
+      {
+        "code": "P1",
+        "name": "Critical",
+        "description": "Major business disruption"
+      },
+      {
+        "code": "P2",
+        "name": "High",
+        "description": "Significant operational impact"
+      },
+      {
+        "code": "P3",
+        "name": "Medium",
+        "description": "Individual employee productivity affected"
+      },
+      {
+        "code": "P4",
+        "name": "Low",
+        "description": "Minor issue or routine request"
+      }
+    ],
+    "statuses": [
+      "New",
+      "Open",
+      "Assigned",
+      "In Progress",
+      "Pending",
+      "Resolved",
+      "Closed",
+      "Reopened"
+    ],
+    "requireSubmissionConfirmation": true,
+    "requireBackendSuccessConfirmation": true,
+    "priorityAssignmentRequiresPolicyValidation": true
+  },
+  "proposedIntegrations": {
+    "powerAutomate": {
+      "status": "Proposed",
+      "enabled": false,
+      "workflows": [
+        {
+          "name": "Create IT Support Ticket",
+          "description": "Validate incident information and create an authorized support ticket."
+        },
+        {
+          "name": "Retrieve Ticket Status",
+          "description": "Retrieve ticket information after verifying employee access permissions."
+        },
+        {
+          "name": "Send Support Notification",
+          "description": "Notify the appropriate IT support team about a reported incident."
+        }
+      ]
+    },
+    "sharePoint": {
+      "status": "Proposed",
+      "enabled": false,
+      "purpose": "Store and manage structured IT incident records.",
+      "proposedListName": "IT Support Tickets",
+      "proposedColumns": [
+        "TicketID",
+        "EmployeeIdentifier",
+        "Department",
+        "Category",
+        "Description",
+        "Priority",
+        "Status",
+        "AssignedTeam",
+        "CreatedDate",
+        "ResolutionNotes"
+      ]
+    },
+    "outlook": {
+      "status": "Proposed",
+      "enabled": false,
+      "purpose": "Send authorized incident notifications and ticket updates."
+    }
+  },
+  "security": {
+    "requireAuthorizedAccess": true,
+    "validateTicketOwnership": true,
+    "allowUnauthorizedPermissionChanges": false,
+    "allowSecurityControlBypass": false,
+    "restrictedInformation": [
+      "Passwords",
+      "Authentication codes",
+      "Access tokens",
+      "API credentials",
+      "Confidential employee records",
+      "Unauthorized ticket information"
+    ],
+    "securityIncidentHandling": "Direct employees to the authorized security reporting channel."
+  },
+  "escalation": {
+    "conditions": [
+      "Troubleshooting unsuccessful",
+      "Administrative privileges required",
+      "Multiple employees affected",
+      "Business-critical service unavailable",
+      "Potential security incident",
+      "Knowledge source information unavailable"
+    ],
+    "destination": "Authorized IT Support Team",
+    "securityDestination": "Authorized Information Security Team"
+  },
+  "fallback": {
+    "unknownQuestion": "I do not have enough verified information to answer this question. Please contact your authorized IT support team.",
+    "integrationUnavailable": "Automated ticket management is not currently available. Please use your approved IT support channel.",
+    "workflowFailure": "I could not confirm successful ticket creation. Please contact IT support through the approved reporting channel.",
+    "unauthorizedRequest": "I cannot complete this request without the required authorization."
+  },
+  "documentation": {
+    "readme": "../README.md",
+    "sampleConversations": "../sample-conversations/conversation-examples.md",
+    "testCases": "../testing/test-cases.md"
+  },
+  "disclaimer": "This JSON file is an illustrative agent configuration specification created for portfolio demonstration purposes. It is not a native Microsoft Copilot Studio export or an executable deployment package. Proposed integrations require implementation, authentication, authorization, and testing before production use."
+}
