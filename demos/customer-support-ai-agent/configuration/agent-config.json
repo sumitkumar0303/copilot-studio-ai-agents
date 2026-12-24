@@ -1,0 +1,181 @@
+{
+  "agent": {
+    "name": "Customer Support AI Agent",
+    "version": "1.0.0",
+    "platform": "Microsoft Copilot Studio",
+    "projectType": "Portfolio Demonstration",
+    "status": "Conceptual Configuration",
+    "description": "A conversational AI agent designed to assist customers with product inquiries, shipping information, returns, refunds, and support escalation.",
+    "language": "en-US"
+  },
+  "objectives": [
+    "Provide consistent customer support information",
+    "Reduce repetitive customer inquiries",
+    "Improve customer self-service",
+    "Guide customers through support procedures",
+    "Identify requests requiring human assistance"
+  ],
+  "knowledgeSources": [
+    {
+      "name": "Product and Service Information",
+      "type": "Document",
+      "path": "../knowledge-sources/product-information.md"
+    },
+    {
+      "name": "Order and Shipping Policy",
+      "type": "Document",
+      "path": "../knowledge-sources/order-shipping-policy.md"
+    },
+    {
+      "name": "Return and Refund Policy",
+      "type": "Document",
+      "path": "../knowledge-sources/return-refund-policy.md"
+    },
+    {
+      "name": "Customer Support FAQs",
+      "type": "Document",
+      "path": "../knowledge-sources/customer-support-faqs.md"
+    }
+  ],
+  "conversationTopics": [
+    {
+      "name": "Product Information",
+      "triggerExamples": [
+        "Tell me about your products",
+        "What warranty is available?",
+        "What services do you offer?"
+      ]
+    },
+    {
+      "name": "Order and Shipping",
+      "triggerExamples": [
+        "Where is my order?",
+        "How long does shipping take?",
+        "Can I track my order?"
+      ]
+    },
+    {
+      "name": "Returns and Refunds",
+      "triggerExamples": [
+        "How can I return a product?",
+        "When will I receive my refund?",
+        "What is your return policy?"
+      ]
+    },
+    {
+      "name": "Order Cancellation",
+      "triggerExamples": [
+        "Cancel my order",
+        "Can I cancel my purchase?"
+      ]
+    },
+    {
+      "name": "Technical Support",
+      "triggerExamples": [
+        "My product is not working",
+        "I need technical assistance",
+        "My product arrived damaged"
+      ]
+    },
+    {
+      "name": "Human Support Escalation",
+      "triggerExamples": [
+        "I want to speak to a person",
+        "Connect me with customer support",
+        "My issue is still unresolved"
+      ]
+    }
+  ],
+  "responseBehavior": {
+    "tone": "Professional, helpful, and empathetic",
+    "useApprovedKnowledgeSources": true,
+    "askClarifyingQuestions": true,
+    "avoidUnsupportedClaims": true,
+    "confirmExternalActionsBeforeReportingSuccess": true,
+    "fallbackResponse": "I do not have enough verified information to answer this request. Please contact an authorized customer support representative."
+  },
+  "proposedIntegrations": [
+    {
+      "name": "Microsoft Power Automate",
+      "purpose": "Support ticket creation and workflow automation",
+      "status": "Proposed"
+    },
+    {
+      "name": "Microsoft SharePoint",
+      "purpose": "Centralized customer support knowledge management",
+      "status": "Proposed"
+    },
+    {
+      "name": "Microsoft Dataverse",
+      "purpose": "Structured customer support records",
+      "status": "Proposed"
+    },
+    {
+      "name": "Microsoft Outlook",
+      "purpose": "Automated support notifications",
+      "status": "Proposed"
+    },
+    {
+      "name": "External Order Management API",
+      "purpose": "Authorized order status retrieval",
+      "status": "Proposed"
+    }
+  ],
+  "proposedAutomationWorkflows": [
+    {
+      "name": "Customer Support Ticket Creation",
+      "trigger": "Unresolved customer inquiry",
+      "actions": [
+        "Collect required support information",
+        "Validate customer authorization",
+        "Create support ticket",
+        "Confirm successful ticket creation",
+        "Notify support team"
+      ],
+      "status": "Not Implemented"
+    },
+    {
+      "name": "Customer Support Escalation",
+      "trigger": "Request requiring human assistance",
+      "actions": [
+        "Summarize customer inquiry",
+        "Identify appropriate support department",
+        "Route request to authorized personnel"
+      ],
+      "status": "Not Implemented"
+    }
+  ],
+  "securityAndGovernance": {
+    "requireAuthorizationForPrivateData": true,
+    "preventUnauthorizedOrderAccess": true,
+    "collectMinimumRequiredInformation": true,
+    "prohibitedInformation": [
+      "Passwords",
+      "One-time passwords",
+      "Complete payment card details",
+      "Unauthorized customer records"
+    ],
+    "humanReviewRequiredFor": [
+      "Refund approvals",
+      "Order cancellations",
+      "Warranty claims",
+      "Sensitive account requests"
+    ]
+  },
+  "testing": {
+    "testCases": "../testing/test-cases.md",
+    "sampleConversations": "../sample-conversations/conversation-examples.md",
+    "executionStatus": "Not Executed"
+  },
+  "deployment": {
+    "environment": "Portfolio Demonstration",
+    "productionDeployment": false,
+    "liveIntegrationsEnabled": false,
+    "potentialChannels": [
+      "Website",
+      "Microsoft Teams",
+      "Customer Support Portal"
+    ]
+  },
+  "disclaimer": "This JSON file is an illustrative agent configuration specification for portfolio documentation. It is not a native Microsoft Copilot Studio export or a deployable configuration package."
+}
