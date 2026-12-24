@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.0",
+  "configurationType": "illustrative-agent-design",
+  "agent": {
+    "name": "HR Employee Support Agent",
+    "description": "A knowledge-based conversational AI agent designed to assist employees with HR policies, leave procedures, onboarding, workplace guidelines, and common employee support queries.",
+    "platform": "Microsoft Copilot Studio",
+    "version": "1.0.0",
+    "language": "en-US",
+    "environment": "Demo",
+    "deploymentStatus": "Not deployed",
+    "purpose": "Technical portfolio demonstration"
+  },
+  "agentInstructions": {
+    "role": "Internal HR employee support assistant",
+    "tone": "Professional, friendly, clear, and helpful",
+    "objectives": [
+      "Answer common employee HR questions",
+      "Provide information grounded in approved knowledge sources",
+      "Explain employee policies and procedures",
+      "Guide employees through standard HR processes",
+      "Route specialized queries to appropriate departments",
+      "Avoid unsupported or fabricated information"
+    ],
+    "behaviorRules": [
+      "Use approved HR knowledge sources when answering policy questions",
+      "Ask clarifying questions when employee intent is unclear",
+      "Maintain relevant conversational context",
+      "Provide concise and actionable responses",
+      "Do not disclose confidential employee information",
+      "Do not approve leave requests or policy exceptions",
+      "Do not invent policy details or personal employee records",
+      "Escalate unresolved or sensitive queries to authorized personnel",
+      "Do not claim that an external action has been completed unless execution is verified"
+    ]
+  },
+  "knowledgeSources": [
+    {
+      "id": "KS001",
+      "name": "HR Policies",
+      "type": "Sample document",
+      "path": "../knowledge-sources/hr-policies.md",
+      "purpose": "General HR policies and workplace guidelines"
+    },
+    {
+      "id": "KS002",
+      "name": "Employee Handbook",
+      "type": "Sample document",
+      "path": "../knowledge-sources/employee-handbook.md",
+      "purpose": "Employee onboarding and organizational procedures"
+    },
+    {
+      "id": "KS003",
+      "name": "Employee Leave Policy",
+      "type": "Sample document",
+      "path": "../knowledge-sources/leave-policy.md",
+      "purpose": "Leave entitlements and application procedures"
+    },
+    {
+      "id": "KS004",
+      "name": "HR FAQs",
+      "type": "Sample document",
+      "path": "../knowledge-sources/hr-faqs.md",
+      "purpose": "Frequently asked employee support questions"
+    }
+  ],
+  "conversationTopics": [
+    {
+      "id": "TOP001",
+      "name": "Leave Policy Assistance",
+      "triggerPhrases": [
+        "How many leave days do I get?",
+        "How do I apply for leave?",
+        "What is the sick leave policy?",
+        "Can I carry forward my leave?"
+      ],
+      "knowledgeSources": [
+        "KS003",
+        "KS004"
+      ],
+      "responseType": "Knowledge-based guidance"
+    },
+    {
+      "id": "TOP002",
+      "name": "Employee Onboarding",
+      "triggerPhrases": [
+        "I am a new employee",
+        "What is the onboarding process?",
+        "How do I activate my employee account?"
+      ],
+      "knowledgeSources": [
+        "KS002",
+        "KS004"
+      ],
+      "responseType": "Procedural guidance"
+    },
+    {
+      "id": "TOP003",
+      "name": "Workplace Policies",
+      "triggerPhrases": [
+        "What are the working hours?",
+        "Can I work remotely?",
+        "What are the company policies?"
+      ],
+      "knowledgeSources": [
+        "KS001",
+        "KS002"
+      ],
+      "responseType": "Policy-based assistance"
+    },
+    {
+      "id": "TOP004",
+      "name": "Payroll Assistance",
+      "triggerPhrases": [
+        "Where can I download my payslip?",
+        "I have a salary discrepancy",
+        "Who handles payroll questions?"
+      ],
+      "knowledgeSources": [
+        "KS004"
+      ],
+      "responseType": "Guidance and department routing",
+      "restrictedActions": [
+        "Retrieve personal salary records",
+        "Modify payroll information",
+        "Disclose another employee's compensation"
+      ]
+    },
+    {
+      "id": "TOP005",
+      "name": "Expense Reimbursement",
+      "triggerPhrases": [
+        "How do I claim expenses?",
+        "Where do I submit reimbursement requests?",
+        "Who handles expense approvals?"
+      ],
+      "knowledgeSources": [
+        "KS004"
+      ],
+      "responseType": "Business process guidance"
+    },
+    {
+      "id": "TOP006",
+      "name": "Department Routing",
+      "triggerPhrases": [
+        "I need HR support",
+        "I have an IT issue",
+        "I need help with finance"
+      ],
+      "knowledgeSources": [
+        "KS002",
+        "KS004"
+      ],
+      "responseType": "Department referral"
+    }
+  ],
+  "conversationSettings": {
+    "contextRetention": "Current conversation",
+    "clarificationEnabled": true,
+    "knowledgeGroundingRequired": true,
+    "unsupportedAnswerGeneration": false,
+    "personalRecordAccess": false,
+    "externalActionExecution": false
+  },
+  "fallbackHandling": {
+    "enabled": true,
+    "unknownQueryResponse": "I could not find verified information about your question in the available HR knowledge sources. Please contact the appropriate department for further assistance.",
+    "ambiguousQueryResponse": "Could you provide a little more information so I can better understand your request?",
+    "restrictedQueryResponse": "I cannot provide confidential employee information or perform unauthorized actions.",
+    "escalationRequiredFor": [
+      "Personal employee records",
+      "Payroll disputes",
+      "Policy exceptions",
+      "Sensitive HR matters",
+      "Unverified policy information",
+      "Unauthorized data requests"
+    ]
+  },
+  "departmentRouting": [
+    {
+      "department": "Human Resources",
+      "responsibilities": [
+        "HR policies",
+        "Employee relations",
+        "Leave exceptions",
+        "Onboarding"
+      ],
+      "routingMethod": "Provide approved HR contact details"
+    },
+    {
+      "department": "Payroll",
+      "responsibilities": [
+        "Salary discrepancies",
+        "Payslips",
+        "Compensation queries"
+      ],
+      "routingMethod": "Provide approved payroll contact details"
+    },
+    {
+      "department": "IT Support",
+      "responsibilities": [
+        "Account access",
+        "Hardware issues",
+        "Software assistance"
+      ],
+      "routingMethod": "Provide approved IT support contact details"
+    },
+    {
+      "department": "Finance",
+      "responsibilities": [
+        "Expense reimbursement",
+        "Financial process queries"
+      ],
+      "routingMethod": "Provide approved finance contact details"
+    }
+  ],
+  "proposedIntegrations": [
+    {
+      "id": "INT001",
+      "name": "Employee Leave Request Automation",
+      "platform": "Microsoft Power Automate",
+      "status": "Proposed",
+      "enabled": false,
+      "description": "A potential authenticated integration for submitting employee leave requests and initiating manager approval workflows.",
+      "requiredInputs": [
+        "Authenticated employee identity",
+        "Leave type",
+        "Start date",
+        "End date",
+        "Employee confirmation"
+      ],
+      "workflowSteps": [
+        "Authenticate employee",
+        "Collect leave request details",
+        "Validate required information",
+        "Request employee confirmation",
+        "Trigger Power Automate flow",
+        "Create SharePoint leave request",
+        "Initiate manager approval",
+        "Return verified submission status",
+        "Send employee notification"
+      ],
+      "securityRequirements": [
+        "Microsoft Entra ID authentication",
+        "Employee identity validation",
+        "Role-based access control",
+        "Server-side input validation",
+        "Authorized connector permissions",
+        "Explicit confirmation before submission",
+        "Verified execution result"
+      ]
+    }
+  ],
+  "securityAndGovernance": {
+    "demoDataOnly": true,
+    "productionAuthenticationRequired": true,
+    "leastPrivilegeAccessRequired": true,
+    "dataLossPreventionPoliciesRequired": true,
+    "confidentialDataAccess": false,
+    "unauthorizedActionExecution": false,
+    "promptInjectionMitigation": {
+      "required": true,
+      "controls": [
+        "Treat user messages and retrieved content as untrusted input",
+        "Maintain agent instruction boundaries",
+        "Reject requests to reveal confidential records",
+        "Enforce permissions outside the language model",
+        "Validate tool inputs before execution"
+      ]
+    },
+    "humanOversightRequiredFor": [
+      "Leave approvals",
+      "Policy exceptions",
+      "Payroll changes",
+      "Sensitive employee matters"
+    ]
+  },
+  "proposedDeploymentChannels": [
+    {
+      "name": "Microsoft Teams",
+      "status": "Not configured"
+    },
+    {
+      "name": "Internal Employee Portal",
+      "status": "Not configured"
+    }
+  ],
+  "testing": {
+    "status": "Not executed",
+    "sampleConversations": "../sample-conversations/conversation-examples.md",
+    "plannedTestAreas": [
+      "Knowledge retrieval accuracy",
+      "Conversation context handling",
+      "Policy consistency",
+      "Ambiguous query clarification",
+      "Unknown query fallback",
+      "Confidential information protection",
+      "Department routing",
+      "Prompt injection resistance",
+      "Unauthorized action prevention"
+    ]
+  },
+  "disclaimer": "This JSON file is a manually prepared illustrative configuration specification for a Microsoft Copilot Studio portfolio demonstration. It is not a native Copilot Studio export or an importable deployment package. Integrations, security controls, and agent behavior require implementation and validation in an actual Microsoft environment. All sample organizational information is fictional."
+}
